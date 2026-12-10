@@ -816,7 +816,7 @@ var DOCS = {"tracks": {"ITOM": "IT 營運管理", "IAM": "身分與存取管理"
 
 
   /* ================= 併入查找 SOP 與 50 份產品文件 ================= */
-  var SMAP = {}, docSpy = null, EXTRA_LINKS = 0;
+  var SMAP = {};
   var TREN = {ITOM:"IT operations", IAM:"Identity & access", SIEM:"SIEM & security",
               PAM:"Privileged access", UEMS:"Endpoint mgmt & security",
               USM:"Service management", ANA:"IT analytics", LOW:"Low-code"};
@@ -830,7 +830,6 @@ var DOCS = {"tracks": {"ITOM": "IT 營運管理", "IAM": "身分與存取管理"
   (function () {
     var prods = [];
     DOCS.docs.forEach(function (d) {
-      EXTRA_LINKS += (d.html.match(/href="http/g) || []).length;
       if (d.key === "sop") {
         S.unshift({
           id: "sop", grp: "read",
@@ -864,27 +863,13 @@ var DOCS = {"tracks": {"ITOM": "IT 營運管理", "IAM": "身分與存取管理"
     var sec = SMAP[el2.getAttribute("data-key")];
     if (sec && sec.raw) { el2.innerHTML = sec.raw; el2.setAttribute("data-filled", "1"); }
   }
-  function mountDocs() {
-    var ph = [].slice.call(doc.querySelectorAll(".docbody[data-doc]"));
-    if (typeof IntersectionObserver !== "function") { ph.forEach(fillDoc); return; }
-    if (docSpy) docSpy.disconnect();
-    docSpy = new IntersectionObserver(function (ents) {
-      ents.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        fillDoc(e.target); docSpy.unobserve(e.target);
-      });
-    }, { rootMargin: "700px 0px" });
-    ph.forEach(function (x) { docSpy.observe(x); });
-  }
   function fillByHash() {
     var h = location.hash.slice(1);
     if (!h) return;
     try { h = decodeURIComponent(h); } catch (e) {}
     h = h.replace(/\s+/g, "-");
     var sec = doc.getElementById(h);
-    if (!sec) return;
-    fillDoc(sec.querySelector(".docbody[data-doc]"));
-    sec.scrollIntoView();
+    if (sec && typeof sec.scrollIntoView === "function") sec.scrollIntoView();
   }
   window.addEventListener("hashchange", fillByHash);
 
@@ -938,7 +923,7 @@ var DOCS = {"tracks": {"ITOM": "IT 營運管理", "IAM": "身分與存取管理"
         +'<div class="tools"><button class="cpy" data-cpy>'+esc(tx(T.copy))+'</button>'
         +'<button class="cpy" data-prt>'+esc(tx(T.print))+'</button></div></div>';
       if(s.raw){
-        out+='<div class="docbody" data-row data-doc data-key="'+s.id+'"></div>';
+        out+='<div class="docbody" data-row data-doc data-filled="1" data-key="'+s.id+'">'+s.raw+'</div>';
       }
       if(s.table){
         out+='<div class="filters" id="cats"></div>'
@@ -963,7 +948,6 @@ var DOCS = {"tracks": {"ITOM": "IT 營運管理", "IAM": "身分與存取管理"
     buildTable();
     wire();
     applyFilter();
-    mountDocs();
     fillByHash();
   }
 
@@ -990,7 +974,7 @@ var DOCS = {"tracks": {"ITOM": "IT 營運管理", "IAM": "身分與存取管理"
       [].forEach.call(cf.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b);});
       applyFilter();
     });
-    el("m-links").textContent=doc.querySelectorAll('#main a[href^="http"]').length + EXTRA_LINKS;
+    el("m-links").textContent=doc.querySelectorAll('#main a[href^="http"]').length;
   }
 
   function wire(){
