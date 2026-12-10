@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ManageEngine 產品技術資源導覽</title>
+<meta name="description" content="ManageEngine 官網資源的查找 SOP 與 50 份產品文件：功能架構、安裝文件、授權版本、免費測試、Demo Site、原廠客服、Support 信箱。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+  :root{
+    --paper:#EEF1F1; --surface:#FFFFFF; --surface2:#E1E8E8; --surface3:#F7FAFA;
+    --line:#C9D4D4; --line-soft:#DFE7E7;
+    --ink:#10201F; --ink2:#46585A; --ink3:#72858A;
+    --pri:#0C5A63; --pri-hi:#0F757F; --pri-soft:#DCECEC;
+    --dark:#12292E;
+    --shadow:0 1px 2px rgba(16,32,31,.05), 0 10px 28px -20px rgba(16,32,31,.28);
+    --serif:"Noto Serif TC",Georgia,"Times New Roman",serif;
+    --sans:"Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#0A1214; --surface:#101B1D; --surface2:#17262A; --surface3:#0D1719;
+      --line:#21353A; --line-soft:#1A2B2F;
+      --ink:#DEE9E9; --ink2:#94A9AB; --ink3:#708589;
+      --pri:#5FC4CB; --pri-hi:#84D6DB; --pri-soft:#102C30;
+      --dark:#071012;
+      --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -20px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0A1214; --surface:#101B1D; --surface2:#17262A; --surface3:#0D1719;
+    --line:#21353A; --line-soft:#1A2B2F;
+    --ink:#DEE9E9; --ink2:#94A9AB; --ink3:#708589;
+    --pri:#5FC4CB; --pri-hi:#84D6DB; --pri-soft:#102C30;
+    --dark:#071012;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -20px rgba(0,0,0,.8);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;
+       -webkit-font-smoothing:antialiased}
+  a{color:var(--pri);text-decoration:none}
+  a:hover{color:var(--pri-hi)}
+  :focus-visible{outline:2px solid var(--pri);outline-offset:3px;border-radius:4px}
+  code{font-family:var(--mono);font-size:.85em;background:var(--surface2);padding:1px 5px;border-radius:3px}
+
+  .wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+
+  header{background:var(--dark);color:#DEE9E9;padding:64px 0 52px;margin-bottom:46px}
+  header .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:#6FBFC4;margin:0 0 10px}
+  header h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5.2vw,46px);line-height:1.25;
+            margin:0 0 10px;color:#fff;text-wrap:balance}
+  header p.sub{margin:0 0 26px;font-size:clamp(15px,2.2vw,18px);color:#BFD6D6;max-width:60ch}
+  .stats{display:flex;flex-wrap:wrap;gap:10px}
+  .stat{background:#1D3E44;border-radius:8px;padding:10px 16px;min-width:116px}
+  .stat b{display:block;font-family:var(--serif);font-size:23px;font-weight:700;color:#fff;line-height:1.2}
+  .stat span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;color:#8FD0D4;margin-top:2px}
+
+  h2{font-family:var(--serif);font-weight:700;font-size:19px;margin:0 0 4px;letter-spacing:.01em}
+  .lede{color:var(--ink2);font-size:14px;margin:0 0 18px;max-width:66ch}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:46px}
+  .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+        border-radius:10px;padding:22px 22px 18px;box-shadow:var(--shadow);
+        transition:border-color .15s ease, transform .15s ease}
+  .card:hover{border-color:var(--pri);transform:translateY(-2px);text-decoration:none}
+  .card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--pri)}
+  .card h3{font-family:var(--serif);font-weight:700;font-size:20px;margin:7px 0 7px;color:var(--ink)}
+  .card p{margin:0 0 16px;font-size:13.5px;color:var(--ink2);line-height:1.7;flex:1}
+  .card .go{font-family:var(--mono);font-size:11.5px;color:var(--pri);letter-spacing:.03em}
+
+  .rows{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+        box-shadow:var(--shadow);margin-bottom:46px}
+  .row{display:flex;align-items:center;gap:16px;padding:13px 20px;border-top:1px solid var(--line-soft);
+       flex-wrap:wrap}
+  .row:first-child{border-top:0}
+  .row:hover{background:var(--surface3)}
+  .row .nm{font-weight:500;font-size:14.5px;min-width:170px}
+  .row .ds{color:var(--ink2);font-size:13px;flex:1;min-width:200px}
+  .row .btn{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:6px;
+            padding:5px 11px;color:var(--ink2);white-space:nowrap}
+  .row .btn:hover{border-color:var(--pri);background:var(--pri-soft);color:var(--pri)}
+
+  .note{background:var(--surface3);border:1px solid var(--line-soft);border-left:3px solid var(--pri);
+        border-radius:0 8px 8px 0;padding:16px 20px;color:var(--ink2);font-size:13.5px;margin-bottom:46px}
+  .note b{color:var(--ink)}
+  .note ul{margin:8px 0 0;padding-left:20px}
+  .note li{margin-bottom:5px}
+
+  footer{border-top:1px solid var(--line);padding:24px 0 70px;color:var(--ink3);font-size:12.5px}
+  footer p{margin:0 0 6px}
+
+  @media (max-width:560px){
+    header{padding:46px 0 38px;margin-bottom:34px}
+    .row .nm{min-width:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">MANAGEENGINE</p>
+    <h1>產品技術資源導覽</h1>
+    <p class="sub">官網資源怎麼找 — 給新加入的技術同仁。這裡只教查找邏輯與取得路徑，不重複產品功能細節。</p>
+    <div class="stats">
+      <div class="stat"><b>50</b><span>產品文件</span></div>
+      <div class="stat"><b>8</b><span>類資源</span></div>
+      <div class="stat"><b>407</b><span>連結實測 200</span></div>
+      <div class="stat"><b>26</b><span>DEMO 網址</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h2>從這三個入口開始</h2>
+  <p class="lede">不熟的人先讀查找 SOP；要查特定產品就直接開產品文件；要找某一類資源的全部網址就用資源索引。</p>
+  <div class="cards">
+    <a class="card" href="guide/#sop">
+      <span class="tag">先讀這份</span>
+      <h3>查找 SOP</h3>
+      <p>一條心法：官網資源的網址＝產品網址＋固定檔名。含八類資源的用途、兩個命名陷阱、三步查找流程與新人第一週清單。</p>
+      <span class="go">開始閱讀 →</span>
+    </a>
+    <a class="card" href="guide/">
+      <span class="tag">查產品用</span>
+      <h3>50 份產品文件</h3>
+      <p>依 ITOM／IAM／SIEM／PAM／UEMS／USM 等方案別分組，每份固定九個章節。可搜尋產品名或路徑前綴，可單份列印或複製 Markdown。</p>
+      <span class="go">瀏覽文件 →</span>
+    </a>
+    <a class="card" href="links/">
+      <span class="tag">查網址用</span>
+      <h3>官網資源索引</h3>
+      <p>依資源類型分頁的完整連結索引：下載、文件、架構圖、Demo、版本比較、授權採購、競品分析與 Azure／M365 整合。中英文可切換。</p>
+      <span class="go">開啟索引 →</span>
+    </a>
+  </div>
+
+  <h2>簡報與原始檔</h2>
+  <p class="lede">帶新人或內部分享時用簡報；要改內容或放進 SharePoint 就用 Markdown 原始檔。</p>
+  <div class="rows">
+    <div class="row">
+      <span class="nm">教學簡報（PDF）</span>
+      <span class="ds">15 頁，網址全部直接列出，可線上預覽</span>
+      <a class="btn" href="slides/ManageEngine-資源導覽簡報.pdf">開啟 PDF</a>
+    </div>
+    <div class="row">
+      <span class="nm">教學簡報（PowerPoint）</span>
+      <span class="ds">含講者備忘稿，可自行增修</span>
+      <a class="btn" href="slides/ManageEngine-資源導覽簡報.pptx">下載 PPTX</a>
+    </div>
+    <div class="row">
+      <span class="nm">Markdown 原始檔</span>
+      <span class="ds">51 份文件，可直接在 GitHub 上閱讀或轉 Word</span>
+      <a class="btn" href="https://github.com/tzung27/manageengine-resource-guide/tree/main/docs">前往 docs/</a>
+    </div>
+    <div class="row">
+      <span class="nm">文件索引</span>
+      <span class="ds">全部文件的總目錄，依方案別分組</span>
+      <a class="btn" href="https://github.com/tzung27/manageengine-resource-guide/blob/main/docs/00-%E6%96%87%E4%BB%B6%E7%B4%A2%E5%BC%95.md">開啟索引</a>
+    </div>
+  </div>
+
+  <h2>使用前要知道的事</h2>
+  <div class="note">
+    <b>連結怎麼驗的</b>
+    <ul>
+      <li>產品清單與安裝程式連結取自官網自維護的全產品總覽與下載中心，屬官方權威來源。</li>
+      <li>說明文件、Demo 網域、架構圖、系統需求、資源中心、版本比較頁與各全站入口，皆逐一發送請求確認回應 200；文件中出現的 407 條連結已全部重新實測通過。</li>
+      <li>各產品 support 信箱自各產品支援頁逐一擷取，未自行拼湊。</li>
+      <li>覆蓋率數字為 48 個主要產品路徑的實測結果，不含 MSP 版與 Site24x7 系列。</li>
+    </ul>
+    <p style="margin:12px 0 0"><b>已知限制</b>　試用延長規則與多數產品免費版的具體限制，官網未公告，需洽原廠或代理商確認。官網改版頻繁，建議每季重跑一次連結檢查。</p>
+  </div>
+
+</main>
+
+<footer class="wrap">
+  <p>ManageEngine 產品技術資源導覽　·　版本 1.0　·　整理日期 2026-09-07　·　連結驗證日 2026-09-02／2026-09-07</p>
+  <p>本站僅彙整 ManageEngine 官方網站的公開資源取得路徑。ManageEngine 為 Zoho Corporation 之商標，本站與原廠無隸屬關係。</p>
+</footer>
+
+</body>
+</html>
