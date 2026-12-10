@@ -11,9 +11,9 @@ ManageEngine 官網資源的查找 SOP 與 50 份產品文件，給新加入的�
 
 | 入口 | 用途 | 連結 |
 | --- | --- | --- |
-| 查找 SOP | 先讀這份。查找邏輯、八類資源用途、命名陷阱、新人第一週清單 | [線上閱讀](https://tzung27.github.io/manageengine-resource-guide/guide/#sop)／[Markdown](docs/00-查找SOP.md) |
-| 50 份產品文件 | 查特定產品的取得路徑，可搜尋、可列印 | [線上閱讀](https://tzung27.github.io/manageengine-resource-guide/guide/)／[Markdown](docs/00-文件索引.md) |
-| 官網資源索引 | 依資源類型分頁的完整連結索引，中英文可切換 | [線上閱讀](https://tzung27.github.io/manageengine-resource-guide/links/) |
+| 查找 SOP | 先讀這份。查找邏輯、八類資源用途、命名陷阱、新人第一週清單 | [線上閱讀](https://tzung27.github.io/manageengine-resource-guide/#sop)／[Markdown](docs/00-查找SOP.md) |
+| 50 份產品文件 | 查特定產品的取得路徑，可搜尋、可單份列印 | [線上閱讀](https://tzung27.github.io/manageengine-resource-guide/#catalog)／[Markdown](docs/00-文件索引.md) |
+| 官網資源索引 | 依資源類型分頁的完整連結索引，中英文可切換 | [線上閱讀](https://tzung27.github.io/manageengine-resource-guide/#hub) |
 
 教學簡報：[PDF](slides/ManageEngine-資源導覽簡報.pdf)（15 頁）／[PPTX](slides/ManageEngine-資源導覽簡報.pptx)（含講者備忘稿）
 
@@ -68,7 +68,9 @@ https://www.manageengine.com/products/desktop-central/  + features.html
 
 官網改版頻繁，建議**每季**重跑一次連結檢查，並更新覆蓋率數字與驗證日期。產品改名或新產品上市時，更新改名對照表與對應的產品文件。
 
-本倉庫是發佈用的副本；修改內容請同步更新 `docs/` 下的 Markdown 與 `guide/`、`links/` 的網頁版。
+網站是**單一頁面**：查找 SOP、50 份產品文件與官網資源索引全部在 `index.html`，用左側選單切換，右上角可切中英文與深淺配色，每個區段都能單獨複製 Markdown 或列印。
+
+本倉庫是發佈用的副本；修改內容請同步更新 `docs/` 下的 Markdown 與 `index.html`。
 
 ---
 
